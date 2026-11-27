@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -7,7 +7,113 @@
     <title>jokes-app</title>
   </head>
   <body>
-    <div id="app"></div>
+    <header><h1 class="jokes__title">Witze App</h1></header>
+    <main class="jokes">
+      <section class="jokes__view">
+        <p class="jokes__text">
+          Ein Mann geht in eine Bibliothek und fragt: „Haben Sie Bücher über
+          Schildkröten?“ Die Bibliothekarin flüstert: „Ja, aber bitte nicht so
+          laut – die hören mit.“ Der Mann schaut sich um und fragt: „Wer denn?“
+          Da zeigt sie auf das Regal und sagt: „Die Turtels.“
+        </p>
+        <div class="jokes__actions">
+          <button class="jokes__new-btn" id="new-joke">Neuer Witz</button>
+          <button class="jokes__save-btn" id="save-joke">
+            Witz speichern
+            <svg
+              class="jokes__save-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section class="jokes__saved">
+        <h2 class="jokes__title">Saved Jokes</h2>
+        <div class="jokes__list">
+          <!-- TODO Beispiel entfernen nach dem es dynamisch mit js eingefügt wird!-->
+          <div class="jokes__item">
+            <p class="jokes__text">
+              Ein Mann geht in eine Bibliothek und fragt: „Haben Sie Bücher über
+              Schildkröten?“ Die Bibliothekarin flüstert: „Ja, aber bitte nicht
+              so laut – die hören mit.“ Der Mann schaut sich um und fragt: „Wer
+              denn?“ Da zeigt sie auf das Regal und sagt: „Die Turtels.“
+            </p>
+            <button class="jokes__remove-btn">
+              <svg
+                class="jokes__remove-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m3 3 1.664 1.664M21 21l-1.5-1.5m-5.485-1.242L12 17.25 4.5 21V8.742m.164-4.078a2.15 2.15 0 0 1 1.743-1.342 48.507 48.507 0 0 1 11.186 0c1.1.128 1.907 1.077 1.907 2.185V19.5M4.664 4.664 19.5 19.5"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="jokes__item">
+            <p class="jokes__text">
+              Ein Mann geht in eine Bibliothek und fragt: „Haben Sie Bücher über
+              Schildkröten?“ Die Bibliothekarin flüstert: „Ja, aber bitte nicht
+              so laut – die hören mit.“ Der Mann schaut sich um und fragt: „Wer
+              denn?“ Da zeigt sie auf das Regal und sagt: „Die Turtels.“
+            </p>
+            <button class="jokes__remove-btn">
+              <svg
+                class="jokes__remove-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m3 3 1.664 1.664M21 21l-1.5-1.5m-5.485-1.242L12 17.25 4.5 21V8.742m.164-4.078a2.15 2.15 0 0 1 1.743-1.342 48.507 48.507 0 0 1 11.186 0c1.1.128 1.907 1.077 1.907 2.185V19.5M4.664 4.664 19.5 19.5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <template id="joke-template">
+        <div class="jokes__item">
+          <p class="jokes__text"></p>
+          <button class="jokes__remove-btn">
+            <svg
+              class="jokes__remove-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m3 3 1.664 1.664M21 21l-1.5-1.5m-5.485-1.242L12 17.25 4.5 21V8.742m.164-4.078a2.15 2.15 0 0 1 1.743-1.342 48.507 48.507 0 0 1 11.186 0c1.1.128 1.907 1.077 1.907 2.185V19.5M4.664 4.664 19.5 19.5"
+              />
+            </svg>
+          </button>
+        </div>
+      </template>
+    </main>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
