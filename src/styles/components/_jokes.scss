@@ -18,11 +18,11 @@
   &__view {
     display: flex;
     flex-direction: column;
-    margin: 2rem;
+    width: min(55rem, calc(100% - 2rem));
+    margin: 2rem 1rem 1rem;
     margin-bottom: 1rem;
     padding: 1.5rem;
     gap: 2.5rem;
-    width: 55rem;
     min-height: 15rem;
     background-color: $jokes-view-bg;
     align-items: center;
@@ -100,8 +100,8 @@
   }
 
   &__saved {
-    width: 50rem;
-    max-width: calc(100% - 2rem);
+    width: min(50rem, calc(100% - 2rem));
+    max-width: none;
     min-height: 6rem;
   }
 
@@ -141,21 +141,21 @@
   //TODO scss variablen ergänzen für die Farben.
   &__remove-btn {
     color: white;
-    background-color: red;
-    border: 2px solid red;
+    background-color: $jokes-remove-btn-bg;
+    border: 2px solid $jokes-remove-btn-border-bg;
     border-radius: 6px;
     height: 2.5rem;
     width: 2.5rem;
     cursor: pointer;
 
     &:hover {
-      background-color: #cc0000;
-      border-color: #cc0000;
+      background-color: $jokes-remove-btn-hover-bg;
+      border-color: $jokes-remove-btn-hover-border;
     }
 
     &:active {
-      background-color: #990000;
-      border-color: #990000;
+      background-color: $jokes-remove-btn-active-bg;
+      border-color: $jokes-remove-btn-active-border;
     }
   }
 
@@ -163,5 +163,54 @@
     width: 1.8rem;
     height: 1.8rem;
     flex-shrink: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .jokes {
+    &__title {
+      font-size: 2.5rem;
+      margin: 2rem auto 1rem;
+      padding: 0 0.75rem;
+    }
+
+    &__view {
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+
+    &__actions {
+      width: 100%;
+      gap: 0.75rem;
+    }
+
+    &__new-btn,
+    &__save-btn {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      height: 3rem;
+      padding: 0 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    &__saved .jokes__title {
+      font-size: 1.5rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    &__item {
+      gap: 0.5rem;
+      padding: 0.5rem;
+    }
+
+    &__item .jokes__text {
+      padding: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    &__remove-btn {
+      flex: 0 0 2.5rem;
+    }
   }
 }
