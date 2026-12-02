@@ -1,6 +1,10 @@
 import "./styles/main.scss";
 import { fetchJoke } from "./api/jokesApiClient.js";
-import { getSavedJokes, saveJoke } from "./storage/savedJokesStorage.js";
+import {
+  deleteJoke,
+  getSavedJokes,
+  saveJoke,
+} from "./storage/savedJokesStorage.js";
 const jokesListEl = document.querySelector(".jokes__list");
 const jokeTemplateEl = document.getElementById("joke-template");
 const saveBtn = document.getElementById("save-joke");
@@ -26,14 +30,26 @@ function renderSavedJokes(savedJokes) {
 
   for (const joke of savedJokes) {
     const item = jokeTemplateEl.content.cloneNode(true);
-    item.querySelector(".jokes__text").textContent = joke;
+    item.querySelector(".jokes__text").textContent = joke.text;
+    const removeBtn = item.querySelector(".jokes__remove-btn");
+    removeBtn.addEventListener("click", () => {
+      try {
+        renderSavedJokes(deleteJoke(joke));
+      } catch (error) {
+        console.error("Witz konnte nicht gelöscht werden:", error);
+      }
+    });
     jokesListEl.append(item);
   }
 }
 
 function handleSaveJoke() {
   try {
-    const savedJokes = saveJoke(jokeTextEl.textContent);
+    const joke = {
+      id: crypto.randomUUID(),
+      text: jokeTextEl.textContent,
+    };
+    const savedJokes = saveJoke(joke);
     renderSavedJokes(savedJokes);
   } catch (error) {
     console.error("Witz konnte nicht gespeichert werden:", error);
@@ -42,5 +58,4 @@ function handleSaveJoke() {
 
 newJokeBtn.addEventListener("click", loadJoke);
 saveBtn.addEventListener("click", handleSaveJoke);
-
 renderSavedJokes(getSavedJokes());
