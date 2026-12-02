@@ -12,9 +12,11 @@ const jokeTextEl = document.querySelector(".jokes__view .jokes__text");
 const newJokeBtn = document.getElementById("new-joke");
 
 async function loadJoke() {
+  saveBtn.disabled = true;
   try {
     const joke = await fetchJoke();
     renderJoke(joke);
+    saveBtn.disabled = false;
   } catch (error) {
     console.error("Witz konnte nicht geladen werden:", error);
     jokeTextEl.textContent = "Der Witz konnte nicht geladen werden.";
@@ -59,3 +61,4 @@ function handleSaveJoke() {
 newJokeBtn.addEventListener("click", loadJoke);
 saveBtn.addEventListener("click", handleSaveJoke);
 renderSavedJokes(getSavedJokes());
+saveBtn.disabled = true;
